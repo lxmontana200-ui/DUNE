@@ -1,0 +1,61 @@
+diff --git a/app/src/main/java/org/jellyfin/androidtv/constant/GridDirection.kt b/app/src/main/java/org/jellyfin/androidtv/constant/GridDirection.kt
+index fd7806e..cab5336 100644
+--- a/app/src/main/java/org/jellyfin/androidtv/constant/GridDirection.kt
++++ b/app/src/main/java/org/jellyfin/androidtv/constant/GridDirection.kt
+@@ -6,6 +6,11 @@ import org.jellyfin.preference.PreferenceEnum
+ enum class GridDirection(
+ 	override val nameRes: Int,
+ ) : PreferenceEnum {
++	/**
++	 * Horizontal.
++	 */
++	HORIZONTAL(R.string.grid_direction_horizontal),
++
+ 	/**
+ 	 * Vertical.
+ 	 */
+diff --git a/app/src/main/java/org/jellyfin/androidtv/constant/PosterSize.kt b/app/src/main/java/org/jellyfin/androidtv/constant/PosterSize.kt
+index 95a68fe..49218e6 100644
+--- a/app/src/main/java/org/jellyfin/androidtv/constant/PosterSize.kt
++++ b/app/src/main/java/org/jellyfin/androidtv/constant/PosterSize.kt
+@@ -6,6 +6,16 @@ import org.jellyfin.preference.PreferenceEnum
+ enum class PosterSize(
+ 	override val nameRes: Int,
+ ) : PreferenceEnum {
++	/**
++	 * Smallest.
++	 */
++	SMALLEST(R.string.image_size_smallest),
++
++	/**
++	 * Small.
++	 */
++	SMALL(R.string.image_size_small),
++
+ 	/**
+ 	 * Medium.
+ 	 */
+diff --git a/app/src/main/java/org/jellyfin/androidtv/ui/navigation/ActivityDestinations.kt b/app/src/main/java/org/jellyfin/androidtv/ui/navigation/ActivityDestinations.kt
+index 2022f19..0e3b907 100644
+--- a/app/src/main/java/org/jellyfin/androidtv/ui/navigation/ActivityDestinations.kt
++++ b/app/src/main/java/org/jellyfin/androidtv/ui/navigation/ActivityDestinations.kt
+@@ -11,6 +11,9 @@ object ActivityDestinations {
+ 
+ 	fun userPreferences(context: Context) = Intent(context, PreferencesComposeActivity::class.java)
+ 
++	fun displayPreferences(context: Context, displayPreferencesId: String?, allowViewSelection: Boolean) =
++		displayPreferencesCompose(context, displayPreferencesId ?: "", allowViewSelection)
++
+ 	fun displayPreferencesCompose(context: Context, displayPreferencesId: String, allowViewSelection: Boolean) =
+ 		Intent(context, PreferencesComposeActivity::class.java).apply {
+ 			putExtra("displayPreferencesId", displayPreferencesId)
+diff --git a/app/src/main/res/values/fork_strings.xml b/app/src/main/res/values/fork_strings.xml
+new file mode 100644
+index 0000000..bb449d7
+--- /dev/null
++++ b/app/src/main/res/values/fork_strings.xml
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="grid_direction_horizontal">Horizontal</string>
++</resources>
