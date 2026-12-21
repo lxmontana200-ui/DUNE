@@ -1,0 +1,51 @@
+diff --git a/app/src/main/java/org/jellyfin/androidtv/preference/UserPreferences.kt b/app/src/main/java/org/jellyfin/androidtv/preference/UserPreferences.kt
+index 5beb2e3..9def65f 100644
+--- a/app/src/main/java/org/jellyfin/androidtv/preference/UserPreferences.kt
++++ b/app/src/main/java/org/jellyfin/androidtv/preference/UserPreferences.kt
+@@ -10,6 +10,7 @@ import org.jellyfin.androidtv.preference.constant.AudioBehavior
+ import org.jellyfin.androidtv.preference.constant.AudioLanguage
+ import org.jellyfin.androidtv.preference.constant.CarouselSortBy
+ import org.jellyfin.androidtv.preference.constant.ClockBehavior
++import org.jellyfin.androidtv.preference.constant.GenreSortBy
+ import org.jellyfin.androidtv.preference.constant.NextUpBehavior
+ import org.jellyfin.androidtv.preference.constant.RatingType
+ import org.jellyfin.androidtv.preference.constant.RefreshRateSwitchingBehavior
+@@ -101,6 +102,8 @@ class UserPreferences(context: Context) : SharedPreferenceStore(
+ 		/**
+ 		 * Enable the next up screen or not
+ 		 */
++		var genreSortBy = enumPreference("genre_sort_by", GenreSortBy.DEFAULT)
++
+ 		var nextUpBehavior = enumPreference("next_up_behavior", NextUpBehavior.EXTENDED)
+ 
+ 		/**
+diff --git a/app/src/main/java/org/jellyfin/androidtv/preference/UserSettingPreferences.kt b/app/src/main/java/org/jellyfin/androidtv/preference/UserSettingPreferences.kt
+index 4e15613..897e4c7 100644
+--- a/app/src/main/java/org/jellyfin/androidtv/preference/UserSettingPreferences.kt
++++ b/app/src/main/java/org/jellyfin/androidtv/preference/UserSettingPreferences.kt
+@@ -23,6 +23,25 @@ class UserSettingPreferences(context: Context) : SharedPreferenceStore(
+     val genrerow7 = enumPreference("genrerow7", GenreRowType.NONE)
+     val genrerow8 = enumPreference("genrerow8", GenreRowType.NONE)
+     val genrerow9 = enumPreference("genrerow9", GenreRowType.NONE)
++    val showSuggestedMoviesRow = booleanPreference("show_suggestedmovies_row", false)
++    val showCollectionsRow = booleanPreference("show_collections_row", false)
++    val showSciFiRow = booleanPreference("show_scifi_row", false)
++    val showComedyRow = booleanPreference("show_comedy_row", false)
++    val showRomanceRow = booleanPreference("show_romance_row", false)
++    val showAnimationRow = booleanPreference("show_animation_row", false)
++    val showActionRow = booleanPreference("show_action_row", false)
++    val showActionAdventureRow = booleanPreference("show_actionadventure_row", false)
++    val showDocumentaryRow = booleanPreference("show_documentary_row", false)
++    val showRealityRow = booleanPreference("show_reality_row", false)
++    val showFamilyRow = booleanPreference("show_family_row", false)
++    val showHorrorRow = booleanPreference("show_horror_row", false)
++    val showFantasyRow = booleanPreference("show_fantasy_row", false)
++    val showHistoryRow = booleanPreference("show_history_row", false)
++    val showMusicRow = booleanPreference("show_music_row", false)
++    val showMysteryRow = booleanPreference("show_mystery_row", false)
++    val showThrillerRow = booleanPreference("show_thriller_row", false)
++    val showWarRow = booleanPreference("show_war_row", false)
++    val showMusicVideosRow = booleanPreference("show_musicvideos_row", false)
+ 
+ 
+     @JvmField
