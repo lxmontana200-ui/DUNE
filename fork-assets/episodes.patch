@@ -1,0 +1,41 @@
+diff --git a/app/src/main/java/org/jellyfin/androidtv/ui/browsing/BrowsingUtils.kt b/app/src/main/java/org/jellyfin/androidtv/ui/browsing/BrowsingUtils.kt
+index ce90a47..27f050d 100644
+--- a/app/src/main/java/org/jellyfin/androidtv/ui/browsing/BrowsingUtils.kt
++++ b/app/src/main/java/org/jellyfin/androidtv/ui/browsing/BrowsingUtils.kt
+@@ -212,6 +212,16 @@ object BrowsingUtils {
+ 		limit = 20,
+ 	)
+ 
++	/** All episodes of a season (no 20 item cap), used by the in-player episode list. */
++	@JvmStatic
++	fun createSeasonEpisodesRequest(seasonId: UUID) = GetItemsRequest(
++		fields = ItemRepository.itemFields,
++		parentId = seasonId,
++		includeItemTypes = setOf(BaseItemKind.EPISODE),
++		sortBy = setOf(ItemSortBy.INDEX_NUMBER),
++		limit = null,
++	)
++
+ 	@JvmStatic
+ 	fun createResumeItemsRequest(parentId: UUID, itemType: BaseItemKind) = GetItemsRequest(
+ 		fields = ItemRepository.itemFields,
+diff --git a/app/src/main/java/org/jellyfin/androidtv/ui/playback/CustomPlaybackOverlayFragment.java b/app/src/main/java/org/jellyfin/androidtv/ui/playback/CustomPlaybackOverlayFragment.java
+index f4d1298..92fca66 100644
+--- a/app/src/main/java/org/jellyfin/androidtv/ui/playback/CustomPlaybackOverlayFragment.java
++++ b/app/src/main/java/org/jellyfin/androidtv/ui/playback/CustomPlaybackOverlayFragment.java
+@@ -1363,12 +1363,11 @@ public class CustomPlaybackOverlayFragment extends Fragment implements LiveTvGui
+     private void prepareEpisodeAdapter() {
+         BaseItemDto currentEpisode = playbackControllerContainer.getValue().getPlaybackController().getCurrentlyPlayingItem();
+         if (currentEpisode == null || currentEpisode.getSeasonId() == null) return;
+-        GetItemsRequest episodesRequest = org.jellyfin.androidtv.ui.browsing.BrowsingUtils.createNextEpisodesRequest(
+-            currentEpisode.getSeasonId(),
+-            0
++        GetItemsRequest episodesRequest = org.jellyfin.androidtv.ui.browsing.BrowsingUtils.createSeasonEpisodesRequest(
++            currentEpisode.getSeasonId()
+         );
+ 
+-        ItemRowAdapter episodeAdapter = new ItemRowAdapter(requireContext(), episodesRequest, 100, false, new CardPresenter(true, 110), new MutableObjectAdapter<Row>());
++        ItemRowAdapter episodeAdapter = new ItemRowAdapter(requireContext(), episodesRequest, 1000, false, new CardPresenter(true, 110), new MutableObjectAdapter<Row>());
+         episodeAdapter.Retrieve();
+         if (mChapterRow != null) mPopupRowAdapter.remove(mChapterRow);
+         mChapterRow = new ListRow(new HeaderItem(requireContext().getString(R.string.lbl_episodes)), episodeAdapter);
